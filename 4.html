@@ -1,0 +1,786 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Villa Solitude — VALENCE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F6F2',
+        'deep-charcoal': '#191919',
+        'stone-grey': '#A6A39C',
+        'bronze-accent': '#8C7355',
+        'champagne-tint': '#C3A685',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#191919',
+        'light-on-primary': '#F7F6F2',
+        'light-secondary': '#715A3E',
+        'light-on-secondary': '#F7F6F2',
+        'light-surface': '#F7F6F2',
+        'light-on-surface': '#191919',
+        'light-surface-container-low': '#F2F1ED',
+        'light-surface-container': '#EAE8E3',
+        'light-surface-container-high': '#E3E2DF',
+        'light-on-surface-variant': '#5E5F5C',
+        'light-outline': '#A6A39C',
+        'light-outline-variant': '#D8D6D0',
+        'dark-primary': '#F7F6F2',
+        'dark-on-primary': '#191919',
+        'dark-secondary': '#C3A685',
+        'dark-on-secondary': '#191919',
+        'dark-surface': '#191919',
+        'dark-on-surface': '#F7F6F2',
+        'dark-surface-container-low': '#22211F',
+        'dark-surface-container': '#2B2A27',
+        'dark-surface-container-high': '#353430',
+        'dark-on-surface-variant': '#A6A39C',
+        'dark-outline': '#5E5F5C',
+        'dark-outline-variant': '#353430',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '80px',
+        'section-lg': '128px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '300' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '300' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '300' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '300' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '300' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '2px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '2.4px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '2.8px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '250ms',
+        'underline-sweep': '400ms',
+        'image-reveal': '900ms',
+        'hero-scale': '1600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'underline-sweep': '0ms',
+        'image-reveal': '0ms',
+        'hero-scale': '100ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'underline-sweep': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hero-scale': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500&amp;family=Red+Hat+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>/* VALENCE — Shared Editorial & Motion Stylesheet */
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Editorial link underline sweep */
+.nav-link-editorial {
+  position: relative;
+}
+.nav-link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link-editorial:hover::after,
+.nav-link-editorial[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Cinematic hero image clip-path + scale(1.12) -> scale(1) */
+@keyframes heroClipScale {
+  from {
+    transform: scale(1.12);
+    clip-path: inset(6% 0 6% 0);
+  }
+  to {
+    transform: scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+.hero-image-animate {
+  animation: heroClipScale 1400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, clip-path;
+}
+
+/* Masked word-by-word editorial headline reveal */
+@keyframes wordMaskUp {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.word-mask > span {
+  display: inline-block;
+  animation: wordMaskUp 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Staggered upward reveal */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Clip-path image mask reveal */
+.clip-reveal {
+  clip-path: inset(10% 0 0 0);
+  opacity: 0.15;
+  transition: clip-path 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.clip-reveal.is-visible {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+/* Scroll indicator hairline pulse */
+@keyframes scrollDrop {
+  0% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+.scroll-line-anim {
+  animation: scrollDrop 2200ms cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Property detail gallery carousel */
+.carousel-track {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Brand page transition curtain */
+#page-loader {
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), visibility 650ms;
+}
+#page-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#page-loader.page-loader-auto {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: #191919;
+  color: #f7f6f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: loaderCurtain 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes loaderCurtain {
+  0%,
+  40% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Horizontal gallery scrollbar hide */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Desktop custom cursor */
+@media (hover: hover) and (pointer: fine) {
+  #custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #191919;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      height 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 280ms ease,
+      border-color 280ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #custom-cursor.is-hero {
+    border-color: #f7f6f2;
+  }
+  #custom-cursor.is-expanded {
+    width: 72px;
+    height: 72px;
+    background-color: rgba(25, 25, 25, 0.88);
+    border-color: transparent;
+  }
+  #custom-cursor span {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  #custom-cursor.is-expanded span {
+    opacity: 1;
+  }
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hero-image-animate,
+  .scroll-line-anim {
+    animation: none !important;
+  }
+  .reveal-up,
+  .clip-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+  #page-loader {
+    display: none !important;
+  }
+}
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+  <div id="page-loader" class="page-loader-auto" aria-hidden="true">
+    <span class="font-display text-headline-md tracking-widest uppercase">VALENCE</span>
+  </div>
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Shell Navigation (Solid Warm Ivory) -->
+    <header id="top" class="sticky top-0 left-0 right-0 z-40 bg-light-surface text-light-on-surface border-b border-light-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../valence-home/ValenceHome.html" class="font-display text-headline-sm tracking-widest uppercase focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4">
+          <span data-design-text-token="headline-sm">VALENCE</span>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../valence-home/ValenceHome.html#properties" aria-current="page" class="nav-link-editorial font-label text-label-md uppercase" data-design-text-token="label-md">Properties</a>
+          <a href="../about-atelier/AboutAtelier.html" class="nav-link-editorial font-label text-label-md uppercase" data-design-text-token="label-md">About</a>
+          <a href="../valence-home/ValenceHome.html#discovery" class="nav-link-editorial font-label text-label-md uppercase" data-design-text-token="label-md">Locations</a>
+          <a href="../private-enquiry/PrivateEnquiry.html" class="nav-link-editorial font-label text-label-md uppercase" data-design-text-token="label-md">Contact</a>
+        </nav>
+        <div class="flex items-center gap-gutter-md">
+          <a href="../private-enquiry/PrivateEnquiry.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden md:inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded-full uppercase transition-colors duration-state-change hover:bg-light-secondary">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Talk to an Advisor</span>
+          </a>
+          <button id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden lg:hidden bg-light-surface text-light-on-surface border-t border-light-outline-variant px-gutter-lg py-gutter-xl">
+        <nav aria-label="Mobile" class="flex flex-col gap-gutter-lg">
+          <a href="../valence-home/ValenceHome.html#properties" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Properties</a>
+          <a href="../about-atelier/AboutAtelier.html" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">About</a>
+          <a href="../valence-home/ValenceHome.html#discovery" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Locations</a>
+          <a href="../private-enquiry/PrivateEnquiry.html" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. Property Overview & Slideable / Clickable Photo Carousel (Reference Layout) -->
+      <section class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-section-md">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 7 Columns: Slideable & Clickable Photo Carousel -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div class="group relative w-full aspect-[4/3] bg-light-surface-container overflow-hidden rounded-lg select-none cursor-pointer" id="carousel-viewport">
+              <div id="carousel-track" class="carousel-track flex h-full w-full">
+                <div class="w-full h-full flex-shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAk7-NXgg2pYO7pmRwbIzY1Nv38FWkmrODEcYHAtAB4V3hJpNFbeqNQF7ebklTDXkS7bbSNpP2LNpS87WkNLEfgzH9B427Pj9xJdkRYheqVDnivx9hF-OsUzAYLcku4bzrU2b1vyuOYnj8vS6OYOQ-E8OnAhdKF8DNs5tm7IL3Ll-6lacUAJTbQuKQBvO_VIlA15gdvClyFQDF_r3BFDq2vDgRHgTyuvpYKhGoJW9X2l5eAPsKmL_fm4YIAxf-M" alt="Villa Solitude board-formed concrete and cedar courtyard with infinity pool" class="w-full h-full object-cover pointer-events-none">
+                </div>
+                <div class="w-full h-full flex-shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPmCuYrUn6bfzzBSeb368OPO47YuZTCykd7nMQ0hDgz8caSUu3SvcY3rAd-anQtMrMvgo-PxFBqE1ROzogCX7w3vjvB4IlUZWRTatYQnNbzEfBYY1p6Bk7DS_aZLCJMIwseSxXDEtOA8kSJoNMGm48PspVtLpp61XyGea7caVy8f7P_vGjLuq6jolIOg6PrUGG5smC2Ugs_9N929hCgJ3ZNSbm0frkPkqPkcr2udtUQ6QV5JHw356B3B5fTWCZ" alt="Villa Solitude South Living Pavilion opening to coastal cliff terrace" class="w-full h-full object-cover pointer-events-none">
+                </div>
+                <div class="w-full h-full flex-shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKvffmoWKc-e822vwhPHxhpr1kIy5wNBUNM5hmYCx026GUNR3iDOrWIQlTNrq9VMitrZX0htU4Ladty_mkhvo-fyMkcSUP5_fDFQjAmgUdcUrQ-JIl-fvS78wt3QwhgAqVOSGdpDbTWLVKhCf_9k_qOOvHvcXVPkquM0eLnVq3L9vm4Fw39mn0MopUop9Fsy6PfjmG97llGpyyfCUhO4GfqLvUnCkMuPr9SKP2MG2yYUKdm_umfStFdIKKMMuYioA" alt="Villa Solitude Primary Suite with bleached cedar canopy" class="w-full h-full object-cover pointer-events-none">
+                </div>
+                <div class="w-full h-full flex-shrink-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHJKiOS1O3OEjy_GzmpVPPwlX2XizVsMTsNFCFhdw8cDpHYduqLJytDs5JBktgsc2Qbkw5eKnZrbuxyxzIAB3y_ScbgCB9Q_n7q9QrtlbDnj1-pqdG-vHucg2hAHB-tdif-MWt00SqhCwbwt00VeOY0N9EEpT0mDh0iLj_nJV6x0FoimXlA45NnuptRfZNHYU5tSgwEfwsP6mNor1h695Z3IgvjUUAhXYDnhGnvE4r-2jn7DNByc2bMUe6" alt="Villa Solitude cantilevered cliffside elevation at golden hour" class="w-full h-full object-cover pointer-events-none">
+                </div>
+              </div>
+
+              <!-- Carousel Left/Right Controls -->
+              <button id="carousel-prev" type="button" aria-label="Previous photograph" class="absolute left-gutter-md top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-light-surface/90 text-light-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-light-primary hover:text-light-on-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">west</span>
+              </button>
+              <button id="carousel-next" type="button" aria-label="Next photograph" class="absolute right-gutter-md top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-light-surface/90 text-light-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-light-primary hover:text-light-on-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">east</span>
+              </button>
+
+              <!-- Expand Hint & Slide Counter Badge -->
+              <div class="pointer-events-none absolute bottom-gutter-md left-gutter-md bg-dark-surface/85 text-dark-on-surface px-gutter-md py-gutter-xs rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-state-change">
+                <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Click to Expand</span>
+              </div>
+              <div class="absolute bottom-gutter-md right-gutter-md bg-dark-surface/85 text-dark-on-surface px-gutter-md py-gutter-xs rounded-full">
+                <span id="carousel-counter" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">01 / 04</span>
+              </div>
+            </div>
+
+            <!-- Clickable Rounded Thumbnails -->
+            <div class="grid grid-cols-4 gap-gutter-md">
+              <button type="button" data-slide="0" class="carousel-thumb aspect-[16/10] overflow-hidden rounded-md border-2 border-light-primary transition-opacity">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAk7-NXgg2pYO7pmRwbIzY1Nv38FWkmrODEcYHAtAB4V3hJpNFbeqNQF7ebklTDXkS7bbSNpP2LNpS87WkNLEfgzH9B427Pj9xJdkRYheqVDnivx9hF-OsUzAYLcku4bzrU2b1vyuOYnj8vS6OYOQ-E8OnAhdKF8DNs5tm7IL3Ll-6lacUAJTbQuKQBvO_VIlA15gdvClyFQDF_r3BFDq2vDgRHgTyuvpYKhGoJW9X2l5eAPsKmL_fm4YIAxf-M" alt="Courtyard view" class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-slide="1" class="carousel-thumb aspect-[16/10] overflow-hidden rounded-md border-2 border-transparent opacity-70 hover:opacity-100 transition-opacity">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPmCuYrUn6bfzzBSeb368OPO47YuZTCykd7nMQ0hDgz8caSUu3SvcY3rAd-anQtMrMvgo-PxFBqE1ROzogCX7w3vjvB4IlUZWRTatYQnNbzEfBYY1p6Bk7DS_aZLCJMIwseSxXDEtOA8kSJoNMGm48PspVtLpp61XyGea7caVy8f7P_vGjLuq6jolIOg6PrUGG5smC2Ugs_9N929hCgJ3ZNSbm0frkPkqPkcr2udtUQ6QV5JHw356B3B5fTWCZ" alt="Living pavilion" class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-slide="2" class="carousel-thumb aspect-[16/10] overflow-hidden rounded-md border-2 border-transparent opacity-70 hover:opacity-100 transition-opacity">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKvffmoWKc-e822vwhPHxhpr1kIy5wNBUNM5hmYCx026GUNR3iDOrWIQlTNrq9VMitrZX0htU4Ladty_mkhvo-fyMkcSUP5_fDFQjAmgUdcUrQ-JIl-fvS78wt3QwhgAqVOSGdpDbTWLVKhCf_9k_qOOvHvcXVPkquM0eLnVq3L9vm4Fw39mn0MopUop9Fsy6PfjmG97llGpyyfCUhO4GfqLvUnCkMuPr9SKP2MG2yYUKdm_umfStFdIKKMMuYioA" alt="Primary suite" class="w-full h-full object-cover">
+              </button>
+              <button type="button" data-slide="3" class="carousel-thumb aspect-[16/10] overflow-hidden rounded-md border-2 border-transparent opacity-70 hover:opacity-100 transition-opacity">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHJKiOS1O3OEjy_GzmpVPPwlX2XizVsMTsNFCFhdw8cDpHYduqLJytDs5JBktgsc2Qbkw5eKnZrbuxyxzIAB3y_ScbgCB9Q_n7q9QrtlbDnj1-pqdG-vHucg2hAHB-tdif-MWt00SqhCwbwt00VeOY0N9EEpT0mDh0iLj_nJV6x0FoimXlA45NnuptRfZNHYU5tSgwEfwsP6mNor1h695Z3IgvjUUAhXYDnhGnvE4r-2jn7DNByc2bMUe6" alt="Cliffside elevation" class="w-full h-full object-cover">
+              </button>
+            </div>
+          </div>
+
+          <!-- Right 5 Columns: Price, Location, Dual Pill Actions, Rounded Tonal Spec Cards -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md uppercase text-light-secondary" data-design-text-token="label-md">Villa Solitude · Coastal Monolith</span>
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">$14,800,000</h1>
+              <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">Big Sur, California</p>
+            </div>
+
+            <!-- Dual Pill CTAs with Leading Dot (Reference Match) -->
+            <div class="flex flex-col gap-gutter-md">
+              <a href="../private-enquiry/PrivateEnquiry.html" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md rounded-full transition-colors duration-state-change hover:bg-light-secondary">
+                <span class="w-2 h-2 rounded-full bg-champagne-tint" aria-hidden="true"></span>
+                <span class="font-title text-title-md" data-design-text-token="title-md">Arrange a Private Viewing</span>
+              </a>
+              <a href="#property-enquiry" class="inline-flex items-center justify-center gap-gutter-sm border border-light-outline-variant bg-light-surface text-light-on-surface px-gutter-xl py-gutter-md rounded-full transition-colors duration-state-change hover:border-light-primary">
+                <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+                <span class="font-title text-title-md" data-design-text-token="title-md">Enquire About This Property</span>
+              </a>
+            </div>
+
+            <!-- Rounded Tonal Specification Cards (Reference Match) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-md pt-gutter-sm">
+              <div class="bg-light-surface-container-low rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Bedrooms</span>
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">5</span>
+              </div>
+              <div class="bg-light-surface-container-low rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Bathrooms</span>
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">6</span>
+              </div>
+              <div class="bg-light-surface-container-low rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Interior Area</span>
+                <span class="font-title text-title-lg text-light-on-surface tabular-nums" data-design-text-token="title-lg">6,420 sq.ft.</span>
+              </div>
+              <div class="bg-light-surface-container-low rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Parking</span>
+                <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Garage, 3 spaces</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 2. Architectural Story & Provenance -->
+      <section class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-section-md border-t border-light-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+            <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Architectural Brief</span>
+            <dl class="divide-y divide-light-outline-variant border-t border-b border-light-outline-variant">
+              <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                <dt class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Architect</dt>
+                <dd class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Studio Kengo &amp; Partners</dd>
+              </div>
+              <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                <dt class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Completed</dt>
+                <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">2024</dd>
+              </div>
+              <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                <dt class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Site Acreage</dt>
+                <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">4.8 Acres</dd>
+              </div>
+              <div class="py-gutter-md flex items-baseline justify-between gap-gutter-md">
+                <dt class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Materials</dt>
+                <dd class="font-body text-body-md text-light-on-surface text-right" data-design-text-token="body-md">Board-Formed Concrete, Cedar</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="lg:col-span-7 lg:col-start-6 flex flex-col gap-gutter-lg">
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+              Anchored into coastal granite, three cantilevered planes frame an uninterrupted horizon of Pacific mist.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Conceived as a series of quiet thresholds between stone, water, and sky, Villa Solitude eliminates ornamental excess in favor of tactile permanence. Poured board-formed concrete walls retain the subtle grain of Douglas fir formwork, softening as afternoon light moves across the central reflecting court.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Architectural Floor Plans -->
+      <section class="bg-light-surface-container-low border-t border-b border-light-outline-variant">
+        <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-section-md">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Technical Drawings</span>
+                <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface" data-design-text-token="display-md">Floor Plans</h2>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Organized along an east-west solar axis, the main level houses the public gallery and primary suite, while the lower cliff wing accommodates four guest pavilions.
+              </p>
+            </div>
+
+            <div class="lg:col-span-8 bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg">
+              <div class="w-full aspect-[16/9] overflow-hidden rounded-md">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5ZvQBWg6_brUsf60NbwuBaK0ClczINJdFmGdW54v2t4_KnHcZQsbPy35KVM4KPeNSEco9Ka3zThIRxiJjMqun6C5hLDHOv4tP6-RLqasEAQZEyVqYWZ7LXmfUCcFCupzpGsV3u7BbIRWDqANfPMo9tRNnLPKraGoDczCEuO-zl1vZUgBTnIL8xB5L9moD32au2P_-b_bPgwi_P_g52F904wrt6G3cyrt5B2UalDW2VV5OHub4_jTTilM" alt="Minimalist architectural floor plan CAD drawing of Villa Solitude" class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Minimal Property Enquiry Form -->
+      <section id="property-enquiry" class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-section-md">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md uppercase text-light-secondary" data-design-text-token="label-md">Private Dossier</span>
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-design-text-token="display-md">
+              Inquire About Villa Solitude
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+              Complete architectural drawings and private viewing appointments are arranged directly with our West Coast senior partner.
+            </p>
+          </div>
+
+          <form class="lg:col-span-6 lg:col-start-7 flex flex-col gap-gutter-xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Full name</span>
+                <input type="text" placeholder="Elena Rostova" class="w-full bg-transparent border-0 border-b border-light-outline-variant px-0 py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:border-light-primary transition-colors">
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Email address</span>
+                <div class="flex items-center gap-gutter-sm border-b border-light-outline-variant focus-within:border-light-primary transition-colors">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant">mail</span>
+                  <input type="email" placeholder="elena@atelier.ch" inputmode="email" class="w-full bg-transparent border-0 px-0 py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+                </div>
+              </label>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">DISPATCHED WITHIN 24H</span>
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md rounded-full uppercase transition-colors duration-state-change hover:bg-light-secondary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Request Dossier</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Pill Contact Button -->
+    <a href="#property-enquiry" class="fixed bottom-gutter-lg right-gutter-lg z-30 inline-flex items-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md rounded-full uppercase transition-colors duration-state-change hover:bg-light-secondary focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+      <span class="font-label text-label-md" data-design-text-token="label-md">Enquire</span>
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">south</span>
+    </a>
+
+    <!-- Aurevanta-Inspired Bold Dark Footer -->
+    <footer class="bg-dark-surface text-dark-on-surface border-t border-dark-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl flex flex-col gap-section-md">
+        <div class="flex items-center justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-lg">
+          <span class="font-display text-headline-sm tracking-widest uppercase text-dark-on-surface" data-design-text-token="headline-sm">VALENCE</span>
+          <a href="#top" class="font-label text-label-sm uppercase text-champagne-tint hover:text-dark-on-surface transition-colors" data-design-text-token="label-sm">Back to Top ↑</a>
+        </div>
+
+        <div class="flex flex-col items-center text-center gap-gutter-sm py-gutter-lg">
+          <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">Let’s Start a Conversation</span>
+          <a href="tel:+41445802910" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface hover:text-champagne-tint transition-colors tabular-nums" data-design-text-token="display-lg">+41 44 580 29 10</a>
+          <a href="../private-enquiry/PrivateEnquiry.html" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface hover:text-champagne-tint transition-colors" data-design-text-token="display-md">advisory@valence-atelier.com</a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-xl pt-gutter-xl border-t border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">Explore</span>
+            <a href="../valence-home/ValenceHome.html#properties" class="font-body text-body-sm text-dark-on-surface hover:text-champagne-tint" data-design-text-token="body-sm">Properties</a>
+            <a href="../valence-home/ValenceHome.html#discovery" class="font-body text-body-sm text-dark-on-surface hover:text-champagne-tint" data-design-text-token="body-sm">Locations</a>
+            <a href="../property-detail/VillaSolitude.html" class="font-body text-body-sm text-dark-on-surface hover:text-champagne-tint" data-design-text-token="body-sm">Villa Solitude</a>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">Atelier</span>
+            <a href="../about-atelier/AboutAtelier.html" class="font-body text-body-sm text-dark-on-surface hover:text-champagne-tint" data-design-text-token="body-sm">About Us</a>
+            <a href="../private-enquiry/PrivateEnquiry.html" class="font-body text-body-sm text-dark-on-surface hover:text-champagne-tint" data-design-text-token="body-sm">Private Advisory</a>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">Offices</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Talstrasse 82, Zurich</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">114 Mercer St, New York</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">Legal</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">© 2026 VALENCE Residences</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Fullscreen Architectural Gallery Lightbox -->
+    <div id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Fullscreen property gallery" class="hidden fixed inset-0 z-50 bg-dark-surface/95 backdrop-blur-md text-dark-on-surface flex flex-col justify-between p-gutter-lg lg:p-page-margin">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <span id="lightbox-counter" class="font-mono text-mono-sm tabular-nums text-champagne-tint" data-design-text-token="mono-sm">01 / 04</span>
+        <button id="lightbox-close" type="button" aria-label="Close fullscreen gallery" class="w-11 h-11 rounded-full border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-light-surface hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="relative flex-1 flex items-center justify-center my-gutter-lg min-h-0">
+        <button id="lightbox-prev" type="button" aria-label="Previous image" class="absolute left-0 md:left-gutter-md z-10 w-12 h-12 rounded-full bg-dark-surface-container/90 text-dark-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-light-surface hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">west</span>
+        </button>
+        <img id="lightbox-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAk7-NXgg2pYO7pmRwbIzY1Nv38FWkmrODEcYHAtAB4V3hJpNFbeqNQF7ebklTDXkS7bbSNpP2LNpS87WkNLEfgzH9B427Pj9xJdkRYheqVDnivx9hF-OsUzAYLcku4bzrU2b1vyuOYnj8vS6OYOQ-E8OnAhdKF8DNs5tm7IL3Ll-6lacUAJTbQuKQBvO_VIlA15gdvClyFQDF_r3BFDq2vDgRHgTyuvpYKhGoJW9X2l5eAPsKmL_fm4YIAxf-M" alt="Villa Solitude fullscreen view" class="max-h-full max-w-full object-contain rounded-lg">
+        <button id="lightbox-next" type="button" aria-label="Next image" class="absolute right-0 md:right-gutter-md z-10 w-12 h-12 rounded-full bg-dark-surface-container/90 text-dark-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-light-surface hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">east</span>
+        </button>
+      </div>
+      <div class="text-center">
+        <span id="lightbox-caption" class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Villa Solitude — Courtyard &amp; Infinity Pool</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        const iconSpan = menuBtn.querySelector('.material-symbols-outlined');
+        menuBtn.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+          mobileMenu.classList.toggle('hidden');
+          if (iconSpan) iconSpan.textContent = expanded ? 'menu' : 'close';
+        });
+      }
+
+      // Slideable & Clickable Carousel + Fullscreen Lightbox
+      const track = document.getElementById('carousel-track');
+      const viewport = document.getElementById('carousel-viewport');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
+      const counter = document.getElementById('carousel-counter');
+      const thumbs = document.querySelectorAll('.carousel-thumb');
+      const slideImgs = track ? track.querySelectorAll('img') : [];
+      const total = thumbs.length;
+      let current = 0;
+
+      const lightbox = document.getElementById('gallery-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+
+      function updateLightbox() {
+        if (!lightboxImg || !slideImgs[current]) return;
+        lightboxImg.src = slideImgs[current].src;
+        lightboxImg.alt = slideImgs[current].alt;
+        if (lightboxCounter) lightboxCounter.textContent = `0${current + 1} / 0${total}`;
+        if (lightboxCaption) lightboxCaption.textContent = slideImgs[current].alt;
+      }
+
+      function goToSlide(idx) {
+        current = (idx + total) % total;
+        if (track) track.style.transform = `translateX(-${current * 100}%)`;
+        if (counter) counter.textContent = `0${current + 1} / 0${total}`;
+        thumbs.forEach((t, i) => {
+          if (i === current) {
+            t.classList.add('border-light-primary');
+            t.classList.remove('border-transparent', 'opacity-70');
+          } else {
+            t.classList.remove('border-light-primary');
+            t.classList.add('border-transparent', 'opacity-70');
+          }
+        });
+        updateLightbox();
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); goToSlide(current - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); goToSlide(current + 1); });
+      thumbs.forEach((t) => {
+        t.addEventListener('click', () => goToSlide(Number(t.getAttribute('data-slide'))));
+      });
+
+      function openLightbox() {
+        if (!lightbox) return;
+        updateLightbox();
+        lightbox.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      // Touch / Pointer Swipe + Click to Open Lightbox
+      if (viewport) {
+        let startX = 0;
+        let isDragging = false;
+        viewport.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('button')) return;
+          startX = e.clientX;
+          isDragging = true;
+        });
+        viewport.addEventListener('pointerup', (e) => {
+          if (!isDragging) return;
+          isDragging = false;
+          const dx = e.clientX - startX;
+          if (Math.abs(dx) > 40) {
+            goToSlide(dx < 0 ? current + 1 : current - 1);
+          } else if (Math.abs(dx) < 8 && !e.target.closest('button')) {
+            openLightbox();
+          }
+        });
+      }
+
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightboxPrev) lightboxPrev.addEventListener('click', () => goToSlide(current - 1));
+      if (lightboxNext) lightboxNext.addEventListener('click', () => goToSlide(current + 1));
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox || lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') goToSlide(current - 1);
+        if (e.key === 'ArrowRight') goToSlide(current + 1);
+      });
+
+      // Branded page transition on cross-page links
+      const loader = document.getElementById('page-loader');
+      if (loader && !reducedMotion) {
+        document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (!href || e.metaKey || e.ctrlKey) return;
+            e.preventDefault();
+            loader.style.animation = 'none';
+            loader.style.opacity = '1';
+            loader.style.visibility = 'visible';
+            loader.style.pointerEvents = 'auto';
+            setTimeout(() => { window.location.href = href; }, 420);
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

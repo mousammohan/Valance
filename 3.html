@@ -1,0 +1,575 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private Enquiry — VALENCE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F6F2',
+        'deep-charcoal': '#191919',
+        'stone-grey': '#A6A39C',
+        'bronze-accent': '#8C7355',
+        'champagne-tint': '#C3A685',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#191919',
+        'light-on-primary': '#F7F6F2',
+        'light-secondary': '#715A3E',
+        'light-on-secondary': '#F7F6F2',
+        'light-surface': '#F7F6F2',
+        'light-on-surface': '#191919',
+        'light-surface-container-low': '#F2F1ED',
+        'light-surface-container': '#EAE8E3',
+        'light-surface-container-high': '#E3E2DF',
+        'light-on-surface-variant': '#5E5F5C',
+        'light-outline': '#A6A39C',
+        'light-outline-variant': '#D8D6D0',
+        'dark-primary': '#F7F6F2',
+        'dark-on-primary': '#191919',
+        'dark-secondary': '#C3A685',
+        'dark-on-secondary': '#191919',
+        'dark-surface': '#191919',
+        'dark-on-surface': '#F7F6F2',
+        'dark-surface-container-low': '#22211F',
+        'dark-surface-container': '#2B2A27',
+        'dark-surface-container-high': '#353430',
+        'dark-on-surface-variant': '#A6A39C',
+        'dark-outline': '#5E5F5C',
+        'dark-outline-variant': '#353430',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '80px',
+        'section-lg': '128px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '300' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '300' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '300' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '300' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '300' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '2px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '2.4px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '2.8px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '250ms',
+        'underline-sweep': '400ms',
+        'image-reveal': '900ms',
+        'hero-scale': '1600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'underline-sweep': '0ms',
+        'image-reveal': '0ms',
+        'hero-scale': '100ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'underline-sweep': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'image-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hero-scale': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter:wght@300;400;500&amp;family=Red+Hat+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>/* VALENCE — Shared Editorial & Motion Stylesheet */
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Editorial link underline sweep */
+.nav-link-editorial {
+  position: relative;
+}
+.nav-link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link-editorial:hover::after,
+.nav-link-editorial[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Cinematic hero image clip-path + scale(1.12) -> scale(1) */
+@keyframes heroClipScale {
+  from {
+    transform: scale(1.12);
+    clip-path: inset(6% 0 6% 0);
+  }
+  to {
+    transform: scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+.hero-image-animate {
+  animation: heroClipScale 1400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, clip-path;
+}
+
+/* Masked word-by-word editorial headline reveal */
+@keyframes wordMaskUp {
+  from {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.word-mask > span {
+  display: inline-block;
+  animation: wordMaskUp 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Staggered upward reveal */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Clip-path image mask reveal */
+.clip-reveal {
+  clip-path: inset(10% 0 0 0);
+  opacity: 0.15;
+  transition: clip-path 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.clip-reveal.is-visible {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+/* Scroll indicator hairline pulse */
+@keyframes scrollDrop {
+  0% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+.scroll-line-anim {
+  animation: scrollDrop 2200ms cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Property detail gallery carousel */
+.carousel-track {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Brand page transition curtain */
+#page-loader {
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), visibility 650ms;
+}
+#page-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#page-loader.page-loader-auto {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: #191919;
+  color: #f7f6f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: loaderCurtain 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes loaderCurtain {
+  0%,
+  40% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Horizontal gallery scrollbar hide */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Desktop custom cursor */
+@media (hover: hover) and (pointer: fine) {
+  #custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #191919;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      height 280ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 280ms ease,
+      border-color 280ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #custom-cursor.is-hero {
+    border-color: #f7f6f2;
+  }
+  #custom-cursor.is-expanded {
+    width: 72px;
+    height: 72px;
+    background-color: rgba(25, 25, 25, 0.88);
+    border-color: transparent;
+  }
+  #custom-cursor span {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  #custom-cursor.is-expanded span {
+    opacity: 1;
+  }
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hero-image-animate,
+  .scroll-line-anim {
+    animation: none !important;
+  }
+  .reveal-up,
+  .clip-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+  #page-loader {
+    display: none !important;
+  }
+}
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary">
+
+  <div id="page-loader" class="page-loader-auto" aria-hidden="true">
+    <span class="font-display text-headline-md tracking-widest uppercase">VALENCE</span>
+  </div>
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Shell Navigation (Solid Warm Ivory) -->
+    <header id="top" class="sticky top-0 left-0 right-0 z-40 bg-light-surface text-light-on-surface border-b border-light-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../valence-home/ValenceHome.html" class="font-display text-headline-sm tracking-widest uppercase focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4">
+          <span data-design-text-token="headline-sm">VALENCE</span>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="../valence-home/ValenceHome.html#properties" class="nav-link-editorial font-label text-label-md uppercase" data-design-text-token="label-md">Properties</a>
+          <a href="../about-atelier/AboutAtelier.html" class="nav-link-editorial font-label text-label-md uppercase" data-design-text-token="label-md">About</a>
+          <a href="../valence-home/ValenceHome.html#discovery" class="nav-link-editorial font-label text-label-md uppercase" data-design-text-token="label-md">Locations</a>
+          <a href="../private-enquiry/PrivateEnquiry.html" aria-current="page" class="nav-link-editorial font-label text-label-md uppercase" data-design-text-token="label-md">Contact</a>
+        </nav>
+        <div class="flex items-center gap-gutter-md">
+          <a href="../private-enquiry/PrivateEnquiry.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden md:inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm rounded-full uppercase transition-colors duration-state-change hover:bg-light-secondary">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Talk to an Advisor</span>
+          </a>
+          <button id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden lg:hidden bg-light-surface text-light-on-surface border-t border-light-outline-variant px-gutter-lg py-gutter-xl">
+        <nav aria-label="Mobile" class="flex flex-col gap-gutter-lg">
+          <a href="../valence-home/ValenceHome.html#properties" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Properties</a>
+          <a href="../about-atelier/AboutAtelier.html" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">About</a>
+          <a href="../valence-home/ValenceHome.html#discovery" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Locations</a>
+          <a href="../private-enquiry/PrivateEnquiry.html" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Split Architectural Enquiry Layout -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-lg lg:px-page-margin py-section-md">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Quiet Architectural Detail & Direct Coordinates -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-xl">
+          <div class="w-full aspect-[3/4] bg-light-surface-container overflow-hidden rounded-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuJbq8Zj40RClaU99nssPAAzF4kwbx7pPp_nwFtCsnVEXN1XIHly2zIf7sqYkyIQCpp3NOOZ9bm19pf8QGY86MZjHfnbDvTgA83clet4TC4UuymjSXyIJ9koJBVzZjsldIRDDIX19PE0llbves8_peBHYESLh-7fe-UdgeL-tRf20eOhCWXyPKRXGSMK9ZzpE0OxV5m1WYFDWoAov0lyGoEs1os3CPkDI2QalbEHmgtmukJeMNPjc2zbU2A28X-kdQ015u1y4" alt="Honed travertine stone and patinated bronze architectural detail in morning light" class="w-full h-full object-cover">
+          </div>
+
+          <div class="flex flex-col gap-gutter-md border-t border-light-outline-variant pt-gutter-lg">
+            <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Direct Advisory Desk</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">advisory@valence-atelier.com</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+41 44 580 29 10 · ZURICH</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Column: Minimalist Enquiry Form -->
+        <section class="lg:col-span-6 lg:col-start-7 flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-md border-b border-light-outline-variant pb-gutter-lg">
+            <span class="font-label text-label-md uppercase text-light-secondary" data-design-text-token="label-md">Private Viewing &amp; Dossier</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Begin a Quiet Conversation.
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Whether requesting an architectural monograph, floor plans, or a confidential private viewing, your enquiry is handled personally by a senior partner.
+            </p>
+          </div>
+
+          <form id="enquiry-form" class="flex flex-col gap-gutter-xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Full name</span>
+                <input type="text" required placeholder="Elena Rostova" class="w-full bg-transparent border-0 border-b border-light-outline-variant px-0 py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:border-light-primary transition-colors">
+              </label>
+
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Email address</span>
+                <div class="flex items-center gap-gutter-sm border-b border-light-outline-variant focus-within:border-light-primary transition-colors">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant">mail</span>
+                  <input type="email" required placeholder="elena@atelier.ch" inputmode="email" class="w-full bg-transparent border-0 px-0 py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+                </div>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Residence of Interest</span>
+                <select class="w-full bg-transparent border-0 border-b border-light-outline-variant px-0 py-gutter-sm font-body text-body-lg text-light-on-surface focus:ring-0 focus:border-light-primary transition-colors">
+                  <option value="villa-solitude">Villa Solitude — Big Sur</option>
+                  <option value="pavilion-kyoto">Pavilion Kyoto — Higashiyama</option>
+                  <option value="atelier-zurich">Atelier Zurich — Küsnacht</option>
+                  <option value="casa-bruma">Casa Bruma — Mallorca</option>
+                  <option value="general">General Portfolio Advisory</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Consultation Format</span>
+                <select class="w-full bg-transparent border-0 border-b border-light-outline-variant px-0 py-gutter-sm font-body text-body-lg text-light-on-surface focus:ring-0 focus:border-light-primary transition-colors">
+                  <option value="in-person">Private In-Person Viewing</option>
+                  <option value="dossier">Encrypted Architectural Dossier</option>
+                  <option value="architect-call">Partner Telephone Briefing</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Notes or Preferred Dates</span>
+              <textarea rows="3" placeholder="Share any architectural requirements, preferred dates, or provenance questions." class="w-full bg-transparent border-0 border-b border-light-outline-variant px-0 py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:border-light-primary transition-colors resize-none"></textarea>
+            </label>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-lg pt-gutter-md">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">STRICT CONFIDENTIALITY ASSURED</span>
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md rounded-full uppercase transition-colors duration-state-change hover:bg-light-secondary focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Submit Private Enquiry</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Confirmation State (Hidden until submitted) -->
+          <div id="enquiry-confirmation" class="hidden border border-light-outline-variant bg-light-surface-container-low p-gutter-xl flex-col gap-gutter-md">
+            <span class="font-label text-label-md uppercase text-light-secondary" data-design-text-token="label-md">Enquiry Received</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Your dossier request has been logged.</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              A senior partner from our Zurich or New York atelier will respond privately within one business day.
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Aurevanta-Inspired Bold Dark Footer -->
+    <footer class="bg-dark-surface text-dark-on-surface border-t border-dark-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl flex flex-col gap-section-md">
+        <div class="flex items-center justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-lg">
+          <span class="font-display text-headline-sm tracking-widest uppercase text-dark-on-surface" data-design-text-token="headline-sm">VALENCE</span>
+          <a href="#top" class="font-label text-label-sm uppercase text-champagne-tint hover:text-dark-on-surface transition-colors" data-design-text-token="label-sm">Back to Top ↑</a>
+        </div>
+
+        <div class="flex flex-col items-center text-center gap-gutter-sm py-gutter-lg">
+          <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">Let’s Start a Conversation</span>
+          <a href="tel:+41445802910" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface hover:text-champagne-tint transition-colors tabular-nums" data-design-text-token="display-lg">+41 44 580 29 10</a>
+          <a href="../private-enquiry/PrivateEnquiry.html" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface hover:text-champagne-tint transition-colors" data-design-text-token="display-md">advisory@valence-atelier.com</a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-xl pt-gutter-xl border-t border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">Explore</span>
+            <a href="../valence-home/ValenceHome.html#properties" class="font-body text-body-sm text-dark-on-surface hover:text-champagne-tint" data-design-text-token="body-sm">Properties</a>
+            <a href="../valence-home/ValenceHome.html#discovery" class="font-body text-body-sm text-dark-on-surface hover:text-champagne-tint" data-design-text-token="body-sm">Locations</a>
+            <a href="../property-detail/VillaSolitude.html" class="font-body text-body-sm text-dark-on-surface hover:text-champagne-tint" data-design-text-token="body-sm">Villa Solitude</a>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">Atelier</span>
+            <a href="../about-atelier/AboutAtelier.html" class="font-body text-body-sm text-dark-on-surface hover:text-champagne-tint" data-design-text-token="body-sm">About Us</a>
+            <a href="../private-enquiry/PrivateEnquiry.html" class="font-body text-body-sm text-dark-on-surface hover:text-champagne-tint" data-design-text-token="body-sm">Private Advisory</a>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">Offices</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Talstrasse 82, Zurich</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">114 Mercer St, New York</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant" data-design-text-token="label-sm">Legal</span>
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">© 2026 VALENCE Residences</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        const iconSpan = menuBtn.querySelector('.material-symbols-outlined');
+        menuBtn.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+          mobileMenu.classList.toggle('hidden');
+          if (iconSpan) iconSpan.textContent = expanded ? 'menu' : 'close';
+        });
+      }
+
+      const form = document.getElementById('enquiry-form');
+      const confirmation = document.getElementById('enquiry-confirmation');
+      if (form && confirmation) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          form.classList.add('hidden');
+          confirmation.classList.remove('hidden');
+          confirmation.classList.add('flex', 'rounded-lg');
+          if (!reducedMotion) {
+            confirmation.style.opacity = '0';
+            confirmation.style.transform = 'translateY(12px)';
+            confirmation.style.transition = 'opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1)';
+            requestAnimationFrame(() => {
+              confirmation.style.opacity = '1';
+              confirmation.style.transform = 'translateY(0)';
+            });
+          }
+        });
+      }
+
+      const loader = document.getElementById('page-loader');
+      if (loader && !reducedMotion) {
+        document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (!href || e.metaKey || e.ctrlKey) return;
+            e.preventDefault();
+            loader.style.animation = 'none';
+            loader.style.opacity = '1';
+            loader.style.visibility = 'visible';
+            loader.style.pointerEvents = 'auto';
+            setTimeout(() => { window.location.href = href; }, 420);
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
